@@ -18,10 +18,10 @@ Built for Brave, and it should work the same in other Chromium browsers like Chr
 
 ## Install in Brave
 
-1. Download `topic-autoplay-1.3.0.zip` from the [latest release](../../releases/latest) (or build it, see below) and unzip it. You get a folder called `topic-autoplay`.
+1. Download this repo: click the green **Code** button, then **Download ZIP**, and unzip it. The `src` folder inside is the extension.
 2. Open `brave://extensions` in the address bar.
 3. Turn on **Developer mode** (top right).
-4. Click **Load unpacked** and pick the `topic-autoplay` folder.
+4. Click **Load unpacked** and pick the `src` folder.
 5. Pin it: click the puzzle icon in the toolbar, then the pin next to Topic Autoplay.
 
 Keep the folder where it is. Brave loads the extension from it every time it starts.
