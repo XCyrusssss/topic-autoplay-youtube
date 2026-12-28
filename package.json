@@ -1,0 +1,15 @@
+{
+  "name": "topic-autoplay-youtube",
+  "version": "1.3.0",
+  "private": true,
+  "description": "Browser extension that locks YouTube recommendations and autoplay to the topic you searched.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "sh scripts/build.sh",
+    "icons": "python3 scripts/make-icons.py src/icons"
+  },
+  "devDependencies": {
+    "jsdom": "^26.0.0"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "topic-autoplay-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Source of the README demo clip (Remotion).",
+  "scripts": {
+    "fonts": "mkdir -p public && cd node_modules/@fontsource/inter/files && cp inter-latin-400-normal.woff2 inter-latin-500-normal.woff2 inter-latin-600-normal.woff2 inter-latin-700-normal.woff2 ../../../../public/",
+    "studio": "remotion studio",
+    "render": "remotion render Demo out/demo.mp4"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^6.0.1",
+    "@remotion/cli": "4.0.551",
+    "@remotion/fonts": "4.0.551",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.551",
+    "@types/react": "19.3.0",
+    "@types/web": "0.0.166",
+    "eslint": "10.15.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  }
+}

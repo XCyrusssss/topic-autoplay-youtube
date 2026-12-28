@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Topic Autoplay</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app" id="app" data-on>
+      <header class="bar">
+        <div class="brand">
+          <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="9" class="mark-bg" />
+            <path class="mark-ring" d="M16 6.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19Z" />
+            <path class="mark-ring2" d="M16 11a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z" />
+            <path class="mark-play" d="M14.5 13.6v4.8c0 .5.5.8.9.5l3.6-2.4c.4-.3.4-.8 0-1.1l-3.6-2.4c-.4-.2-.9.1-.9.6Z" />
+          </svg>
+          <div class="brand-text">
+            <h1>Topic Autoplay</h1>
+            <p class="state" id="state">Lock is on</p>
+          </div>
+        </div>
+        <button class="switch switch-lg" id="enabled" role="switch" aria-checked="true" aria-label="Topic lock">
+          <span class="knob"></span>
+        </button>
+      </header>
+
+      <section class="topic" aria-labelledby="topic-label">
+        <label class="label" id="topic-label" for="topic">Locked topic</label>
+        <form class="topic-field" id="topic-form" autocomplete="off">
+          <input id="topic" name="topic" type="text" spellcheck="false" maxlength="120" placeholder="Search YouTube, or type a topic" />
+          <button class="icon-btn" id="topic-save" type="submit" aria-label="Lock this topic" hidden>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" /></svg>
+          </button>
+        </form>
+        <p class="hint" id="topic-hint">Up next, the end screen and autoplay stay on this topic.</p>
+        <div class="chips recents" id="recents" aria-label="Recent topics"></div>
+      </section>
+
+      <section class="group" aria-labelledby="match-label">
+        <h2 class="label" id="match-label">How close a match</h2>
+        <div class="segmented" role="radiogroup" aria-labelledby="match-label" id="strictness">
+          <button role="radio" data-value="loose" aria-checked="false">Loose</button>
+          <button role="radio" data-value="balanced" aria-checked="true">Balanced</button>
+          <button role="radio" data-value="strict" aria-checked="false">Strict</button>
+          <span class="seg-thumb" aria-hidden="true"></span>
+        </div>
+        <p class="hint" id="strictness-hint"></p>
+      </section>
+
+      <section class="group" aria-labelledby="also-label">
+        <h2 class="label" id="also-label">Also counts as</h2>
+        <p class="hint" id="aliases-hint" hidden></p>
+        <div class="chips editable" id="extra"></div>
+        <form class="add" data-list="extra" autocomplete="off">
+          <input type="text" maxlength="60" placeholder="Add a name, like tony stark" aria-label="Add a word that also counts" />
+        </form>
+      </section>
+
+      <section class="group" aria-labelledby="block-label">
+        <h2 class="label" id="block-label">Never show</h2>
+        <div class="chips editable" id="block"></div>
+        <form class="add" data-list="block" autocomplete="off">
+          <input type="text" maxlength="60" placeholder="Add a word, like reaction" aria-label="Add a word to never show" />
+        </form>
+      </section>
+
+      <section class="group" aria-labelledby="where-label">
+        <h2 class="label" id="where-label">Where it applies</h2>
+        <ul class="rows">
+          <li><span>Autoplay plays the next match</span><button class="switch" role="switch" data-key="autoplay" aria-label="Autoplay plays the next match"><span class="knob"></span></button></li>
+          <li><span>Up next column</span><button class="switch" role="switch" data-surface="sidebar" aria-label="Filter the Up next column"><span class="knob"></span></button></li>
+          <li><span>End screen</span><button class="switch" role="switch" data-surface="endscreen" aria-label="Filter the end screen"><span class="knob"></span></button></li>
+          <li><span>Home feed</span><button class="switch" role="switch" data-surface="home" aria-label="Filter the home feed"><span class="knob"></span></button></li>
+          <li><span>Extra shelves in search</span><button class="switch" role="switch" data-surface="search" aria-label="Hide extra shelves in search"><span class="knob"></span></button></li>
+          <li><span>Hide Shorts</span><button class="switch" role="switch" data-surface="shorts" aria-label="Hide Shorts shelves"><span class="knob"></span></button></li>
+          <li><span>Going Home ends the lock</span><button class="switch" role="switch" data-key="homeEndsLock" aria-label="Going to the YouTube home page ends the lock"><span class="knob"></span></button></li>
+          <li><span>New searches change the topic</span><button class="switch" role="switch" data-key="followSearches" aria-label="New searches change the topic"><span class="knob"></span></button></li>
+        </ul>
+      </section>
+
+      <footer class="foot">
+        <p class="stats" id="stats"></p>
+        <div class="foot-actions">
+          <button class="btn-quiet" id="clear-history" type="button">Replay from start</button>
+          <button class="btn" id="play-next" type="button">Play next match</button>
+        </div>
+        <p class="hint foot-msg" id="foot-msg" role="status"></p>
+      </footer>
+    </main>
+    <script src="../lib/aliases.js"></script>
+    <script src="../lib/matcher.js"></script>
+    <script src="../lib/settings.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

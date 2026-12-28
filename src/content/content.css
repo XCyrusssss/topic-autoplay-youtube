@@ -1,0 +1,298 @@
+/* Topic Autoplay — styles injected into YouTube.
+ * Filtering rules only apply while <html> carries data-tv-on, which the page
+ * script sets when a topic is locked. Items stay hidden until checked, then
+ * get data-tv-ok if they match, so off-topic videos never flash in. */
+
+/* ---------- Up next column ---------- */
+html[data-tv-on][data-tv-sidebar] ytd-watch-next-secondary-results-renderer
+  :is(ytd-compact-video-renderer, yt-lockup-view-model, ytd-compact-radio-renderer,
+      ytd-compact-playlist-renderer, ytd-compact-movie-renderer):not([data-tv-ok]),
+html[data-tv-on][data-tv-sidebar] ytd-watch-next-secondary-results-renderer
+  :is(ytd-reel-shelf-renderer, ytd-horizontal-card-list-renderer, ytd-shelf-renderer) {
+  display: none !important;
+}
+
+/* ---------- Home feed ---------- */
+html[data-tv-on][data-tv-home] ytd-browse[page-subtype="home"] ytd-rich-item-renderer:not([data-tv-ok]),
+html[data-tv-on][data-tv-home] ytd-browse[page-subtype="home"] ytd-rich-section-renderer {
+  display: none !important;
+}
+
+/* ---------- Search results for the locked topic ---------- */
+html[data-tv-on][data-tv-search] ytd-search
+  :is(ytd-video-renderer, ytd-radio-renderer, ytd-playlist-renderer):not([data-tv-ok]),
+html[data-tv-on][data-tv-search] ytd-search ytd-item-section-renderer > #contents > yt-lockup-view-model:not([data-tv-ok]),
+html[data-tv-on][data-tv-search] ytd-search
+  :is(ytd-shelf-renderer, ytd-horizontal-card-list-renderer, ytd-reel-shelf-renderer, grid-shelf-view-model) {
+  display: none !important;
+}
+
+/* ---------- Shorts shelves anywhere ---------- */
+html[data-tv-on][data-tv-shorts] :is(ytd-reel-shelf-renderer, ytd-rich-shelf-renderer[is-shorts], grid-shelf-view-model) {
+  display: none !important;
+}
+
+/* ---------- Player: end screen grid, cards, YouTube's own countdown ---------- */
+html[data-tv-on][data-tv-endscreen] .ytp-endscreen-content .ytp-videowall-still:not([data-tv-ok]),
+html[data-tv-on][data-tv-endscreen] .ytp-ce-element.ytp-ce-video:not([data-tv-ok]) {
+  display: none !important;
+}
+html[data-tv-on][data-tv-autoplay] .ytp-autonav-endscreen-countdown-overlay {
+  visibility: hidden !important;
+}
+
+/* =====================================================================
+   Panel, home banner and toast. Own colours, switched by YouTube's dark
+   attribute (html[dark]), because YouTube's colour variables aren't always
+   defined where the panel sits; one accent colour for the lock.
+   ===================================================================== */
+#tv-panel,
+#tv-home,
+#tv-toast {
+  --tv-accent: #c6f432;
+  --tv-accent-ink: #141a00;
+  --tv-text: #0f0f0f;
+  --tv-muted: #606060;
+  --tv-line: rgba(0, 0, 0, 0.1);
+  --tv-fill: rgba(0, 0, 0, 0.05);
+  --tv-on-text: #ffffff;
+  font-family: "Roboto", "Arial", sans-serif;
+  color: var(--tv-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+html[dark] #tv-panel,
+html[dark] #tv-home,
+html[dark] #tv-toast {
+  --tv-text: #f1f1f1;
+  --tv-muted: #aaaaaa;
+  --tv-line: rgba(255, 255, 255, 0.12);
+  --tv-fill: rgba(255, 255, 255, 0.06);
+  --tv-on-text: #0f0f0f;
+}
+
+#tv-panel {
+  margin: 0 0 16px;
+  padding: 14px 14px 10px;
+  border: 1px solid var(--tv-line);
+  border-radius: 16px;
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(198, 244, 50, 0.08), transparent 60%),
+    var(--tv-fill);
+}
+
+.tv-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.tv-head-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.tv-topic {
+  font-size: 18px;
+  line-height: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tv-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 2px 9px 2px 6px;
+  border-radius: 999px;
+  background: var(--tv-accent);
+  color: var(--tv-accent-ink);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+.tv-lock {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+
+.tv-btn {
+  flex: none;
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--tv-text);
+  color: var(--tv-on-text);
+  font: 500 13px/32px "Roboto", "Arial", sans-serif;
+  cursor: pointer;
+  transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.16s;
+}
+.tv-btn:hover { opacity: 0.88; }
+.tv-btn:focus-visible,
+.tv-item:focus-visible,
+.tv-card:focus-visible {
+  outline: 2px solid var(--tv-accent);
+  outline-offset: 2px;
+}
+.tv-btn:active { transform: scale(0.96); }
+.tv-btn-ghost {
+  background: transparent;
+  color: var(--tv-accent);
+  padding: 0 6px;
+}
+
+.tv-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: tv;
+}
+.tv-item {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 10px;
+  padding: 6px;
+  margin: 0 -6px;
+  border-radius: 10px;
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.16s;
+}
+.tv-item:hover { background: var(--tv-line); }
+.tv-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--tv-line);
+}
+.tv-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.tv-len {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 500;
+}
+.tv-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.tv-title {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.tv-sub {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--tv-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tv-empty,
+.tv-note {
+  margin: 4px 0 6px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--tv-muted);
+}
+
+/* ---------- Home banner ---------- */
+#tv-home {
+  margin: 24px 24px 8px;
+  padding: 18px 18px 8px;
+  border: 1px solid var(--tv-line);
+  border-radius: 20px;
+  background:
+    radial-gradient(60% 120% at 0% 0%, rgba(198, 244, 50, 0.1), transparent 60%),
+    var(--tv-fill);
+}
+#tv-home .tv-topic { font-size: 22px; line-height: 28px; }
+.tv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 6px 16px;
+}
+.tv-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px;
+  margin: 0 -6px 6px;
+  border-radius: 14px;
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.16s;
+}
+.tv-card:hover { background: var(--tv-line); }
+.tv-card .tv-media { border-radius: 10px; }
+.tv-card .tv-title { font-size: 14px; line-height: 20px; }
+
+/* ---------- Toast ---------- */
+#tv-toast {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(440px, calc(100vw - 48px));
+  padding: 10px 10px 10px 16px;
+  border-radius: 14px;
+  background: #121212;
+  color: #f1f1f1;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  font-size: 14px;
+  line-height: 20px;
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
+  pointer-events: none;
+  transition: opacity 0.22s, transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* The toast is always dark, so its text and buttons use the dark colours. */
+html[dark] #tv-toast,
+html:not([dark]) #tv-toast {
+  --tv-text: #f1f1f1;
+  --tv-muted: #aaaaaa;
+  --tv-line: rgba(255, 255, 255, 0.12);
+  --tv-fill: rgba(255, 255, 255, 0.06);
+  --tv-on-text: #0f0f0f;
+}
+#tv-toast.tv-show {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+#tv-toast .tv-lock { color: var(--tv-accent); width: 16px; height: 16px; }
+.tv-toast-text { flex: 1; min-width: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  #tv-toast, .tv-btn, .tv-item, .tv-card { transition: none; }
+}
